@@ -1,0 +1,55 @@
+*{
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  outline: 0;
+  border: 0;
+  position: relative;
+}
+:root{
+  --img-link: url(https://random-image-pepebigotes.vercel.app/api/random-image);
+}
+body{
+  padding: 1rem;
+}
+h1{
+  text-align: center;
+  font-size: 2rem;
+}
+#body{
+  width: 100%;
+  margin: 1rem auto;
+  min-height: 50vh;
+  background: center no-repeat;
+  background-size: 100% 100%;
+  color: aliceblue;
+  text-align: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  padding: 0 .5rem;
+  gap: .5rem;
+}
+#body::before{
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  height: 100%;
+  width: 100%;
+  background: hsla(0, 0%, 0%, .4);
+}
+div{
+  display: flex;
+  justify-content: space-between;
+}
+button{
+  padding: 1rem;
+  min-width: 20%;
+  cursor: pointer;
+}
+.image{
+  aspect-ratio: 1/1;
+  height: 100px;
+}
