@@ -24,7 +24,7 @@ document.addEventListener('DOMContentLoaded', function(){
 
   window.onload = async function(){
   // Fetch and convert image to base64
-  let base64 = await getBase64Image("https://cors-anywhere.herokuapp.com/https://picsum.photos/200?blur=1");
+  let base64 = await getBase64Image("https://cors-anywhere.herokuapp.com/https://picsum.photos/200");
 
   // Apply as background
   body.style.background = `url('${base64}') center/cover no-repeat`;

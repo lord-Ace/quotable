@@ -43,7 +43,6 @@ h1{
   height: 100%;
   width: 100%;
   background: hsla(0, 0%, 0%, .4);
-  /* z-index: -1; */
 }
 div{
   display: flex;
