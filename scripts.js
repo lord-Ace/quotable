@@ -5,6 +5,10 @@ document.addEventListener('DOMContentLoaded', function(){
   const reload = document.getElementById('reload')
   const copy = document.getElementById('copy')
   const save = document.getElementById('save')
+  const img = document.getElementById('img')
+  const popup = document.getElementById('popup')
+  const close = document.getElementById('close')
+  
   const quoteLink = 'https://cors-anywhere.herokuapp.com/https://stoic.tekloon.net/stoic-quote'
   
   //how image gets combetyed to base64
@@ -20,7 +24,7 @@ document.addEventListener('DOMContentLoaded', function(){
 
   window.onload = async function(){
   // Fetch and convert image to base64
-  let base64 = await getBase64Image("https://cors-anywhere.herokuapp.com/https://random-image-pepebigotes.vercel.app/api/random-image");
+  let base64 = await getBase64Image("https://cors-anywhere.herokuapp.com/https://picsum.photos/200?blur=1");
 
   // Apply as background
   body.style.background = `url('${base64}') center/cover no-repeat`;
@@ -36,6 +40,7 @@ document.addEventListener('DOMContentLoaded', function(){
       quote.textContent = data.data.quote
       aurthor.textContent = data.data.author
     }catch(error){
+      quote.textContent = 'QUOTES UNAVAILABLE'
       console.log('error, you encountered', error)
     }
   }
@@ -55,11 +60,17 @@ document.addEventListener('DOMContentLoaded', function(){
   
   save.addEventListener("click", function() {
     html2canvas(body).then(canvas => {
-      // Convert canvas to image
-      let img = document.createElement("img");
-      img.classList.add('image')
       img.src = canvas.toDataURL("image/png");
-      document.body.appendChild(img); // show image
-    });
+      popup.appendChild(img);
+      download.href = img.src
+      download.download = quote.png
+      popup.showModal()// show image
+      popup.style.display = 'flex'
   });
+  });
+  
+  close.addEventListener('click', function(){
+    popup.close()
+    popup.style.display = 'none'
+  })
 })

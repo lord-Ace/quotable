@@ -4,7 +4,6 @@
   box-sizing: border-box;
   outline: 0;
   border: 0;
-  position: relative;
 }
 :root{
   --img-link: url(https://random-image-pepebigotes.vercel.app/api/random-image);
@@ -30,6 +29,11 @@ h1{
   flex-direction: column;
   padding: 0 .5rem;
   gap: .5rem;
+  position: relative;
+}
+#quote, #aurthor{
+  position: relative;
+  z-index: 2;
 }
 #body::before{
   content: '';
@@ -39,17 +43,27 @@ h1{
   height: 100%;
   width: 100%;
   background: hsla(0, 0%, 0%, .4);
+  /* z-index: -1; */
 }
 div{
   display: flex;
   justify-content: space-between;
 }
-button{
+button, .button{
   padding: 1rem;
   min-width: 20%;
   cursor: pointer;
 }
-.image{
+#img{
   aspect-ratio: 1/1;
-  height: 100px;
+  height: 500px;
+}
+#popup{
+  height: 70%;
+  width: 80%;
+  margin: auto;
+  flex-direction: column-reverse;
+  padding: 3px;
+  gap: .5rem;
+  text-align: center;
 }
