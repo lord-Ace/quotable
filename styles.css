@@ -9,8 +9,9 @@
   --img-link: url(https://random-image-pepebigotes.vercel.app/api/random-image);
 }
 body{
+  min-height: 100vh;
   padding: 1rem;
-  background: linear-gradient(to bottom right, rgb(6, 63, 37), rgb(16, 136, 76));
+  background: linear-gradient(to bottom, rgb(6, 3, 37), rgb(6, 63, 37), rgb(16, 136, 76));
 }
 h1{
   text-align: center;
@@ -60,10 +61,10 @@ button, .button{
 }
 #img{
   aspect-ratio: 1/1;
-  height: 500px;
+  width: 100%;
 }
 #popup{
-  height: 70%;
+  height: min-content;
   width: 80%;
   margin: auto;
   flex-direction: column-reverse;
