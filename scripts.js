@@ -8,8 +8,12 @@ document.addEventListener('DOMContentLoaded', function(){
   const img = document.getElementById('img')
   const popup = document.getElementById('popup')
   const close = document.getElementById('close')
-  
-  const quoteLink = 'https://cors-anywhere.herokuapp.com/https://stoic.tekloon.net/stoic-quote'
+  const quoteLink = 'https://zenquotes.io/api/random'
+  const piclink = 'https://picsum.photos/536/354'
+  const proxyImg = 'https://corsproxy.io/?' + encodeURIComponent(piclink);
+  const proxyUrl = 'https://corsproxy.io/?' + encodeURIComponent(quoteLink);
+
+  //const quoteLink = 'https://cors-anywhere.herokuapp.com/https://stoic.tekloon.net/stoic-quote'
   
   //how image gets combetyed to base64
   async function getBase64Image(url) {
@@ -24,28 +28,28 @@ document.addEventListener('DOMContentLoaded', function(){
 
   window.onload = async function(){
   // Fetch and convert image to base64
-  let base64 = await getBase64Image("https://cors-anywhere.herokuapp.com/https://picsum.photos/200");
-
+  let base64 = await getBase64Image(proxyImg);
   // Apply as background
   body.style.background = `url('${base64}') center/cover no-repeat`;
 }
 
-  // getting the quote from api
+// getting the quote from api
   const getQuote = async (link)=>{
     try{
       const response = await fetch(link)
       const data = await response.json()
       console.log(data)
- // display quote and author in the provided tag
-      quote.textContent = data.data.quote
-      aurthor.textContent = data.data.author
+      // Display the quote in the paragraph
+      quote.textContent = data[0].q
+      aurthor.textContent = data[0].a
     }catch(error){
-      quote.textContent = 'QUOTES UNAVAILABLE'
       console.log('error, you encountered', error)
+      document.getElementById('result').textContent = 'Error fetching quote'
     }
   }
-  
-  getQuote(quoteLink)
+
+
+  getQuote(proxyUrl)
   // reloads page on click
   reload.addEventListener('click', function(){
     location.reload()

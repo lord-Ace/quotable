@@ -10,13 +10,17 @@
 }
 body{
   padding: 1rem;
+  background: linear-gradient(to bottom right, rgb(6, 63, 37), rgb(16, 136, 76));
 }
 h1{
   text-align: center;
   font-size: 2rem;
+  color: aliceblue;
 }
 #body{
   width: 100%;
+  border: 3px solid white;
+  border-radius: 2rem;
   margin: 1rem auto;
   min-height: 50vh;
   background: center no-repeat;
@@ -38,6 +42,7 @@ h1{
 #body::before{
   content: '';
   position: absolute;
+  border-radius: inherit;
   left: 0;
   top: 0;
   height: 100%;
@@ -65,4 +70,4 @@ button, .button{
   padding: 3px;
   gap: .5rem;
   text-align: center;
-}
+} 
